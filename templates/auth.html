@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Create account' if mode == 'register' else 'Sign in' }} · Mosaic{% endblock %}
+{% block auth_content %}
+<div class="auth-page">
+  <div class="auth-brand"><span class="brand-mark">m</span> Mosaic</div>
+  <div class="auth-card">
+    <div class="eyebrow">YOUR TEAM'S SHARED SPACE</div>
+    <h1>{{ 'Create your account' if mode == 'register' else 'Welcome back' }}</h1>
+    <p class="muted">{{ 'Start organising your work with your team.' if mode == 'register' else 'Sign in to continue to your workspace.' }}</p>
+    <form method="post" class="stack-form">
+      {% if mode == 'register' %}<label>Your name<input name="name" required maxlength="80" placeholder="Your name"></label>{% endif %}
+      <label>Email address<input type="email" name="email" required placeholder="you@example.com"></label>
+      <label>Password<input type="password" name="password" required minlength="8" placeholder="At least 8 characters"></label>
+      <button class="primary full" type="submit">{{ 'Create account' if mode == 'register' else 'Sign in' }} <span>→</span></button>
+    </form>
+    <div class="auth-switch">{% if mode == 'register' %}Already have an account? <a href="{{ url_for('login') }}">Sign in</a>{% else %}New to Mosaic? <a href="{{ url_for('register') }}">Create an account</a>{% endif %}</div>
+  </div>
+  <div class="auth-foot">Organise ideas. Move work forward.</div>
+</div>
+{% endblock %}

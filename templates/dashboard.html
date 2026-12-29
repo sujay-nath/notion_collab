@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Home · Mosaic{% endblock %}
+{% block content %}
+<div class="welcome-row"><div><div class="eyebrow">YOUR OVERVIEW</div><h1>Good to see you, {{ current_user.name.split(' ')[0] }}.</h1><p class="muted">Your work, projects and team — all in one place.</p></div><button class="primary" onclick="openModal('workspaceModal')">＋ New workspace</button></div>
+<div class="section-head"><div><h2>Workspaces</h2><p class="muted">Spaces you own or collaborate in.</p></div></div>
+<div class="workspace-grid">
+  {% for ws in workspaces %}
+  <a class="workspace-card" href="{{ url_for('workspace_view', workspace_id=ws.id) }}">
+    <div class="card-icon">{{ ws.name[:1]|upper }}</div><div class="card-title">{{ ws.name }}</div><p>{{ ws.description or 'A shared space for your work.' }}</p>
+    <div class="card-meta"><span>{{ ws.members|length }} members</span><span>{{ ws.pages|length }} pages</span><span class="arrow">↗</span></div>
+  </a>
+  {% else %}<div class="empty-card">No workspaces yet. Create one to get started.</div>{% endfor %}
+</div>
+<div class="section-head task-heading"><div><h2>Your tasks</h2><p class="muted">Tasks assigned to you or created by you.</p></div></div>
+<div class="panel">
+  {% for task in tasks %}
+  <a class="task-row" href="{{ url_for('task_view', task_id=task.id) }}"><span class="task-check {{ task.status|lower|replace(' ', '-') }}">{{ '✓' if task.status == 'Completed' else '○' }}</span><span class="task-main"><strong>{{ task.title }}</strong><small>{{ task.workspace.name }} · {% if task.assignee %}{{ task.assignee.name }}{% else %}Unassigned{% endif %}</small></span><span class="status {{ task.status|lower|replace(' ', '-') }}">{{ task.status }}</span><span class="row-arrow">→</span></a>
+  {% else %}<div class="empty-inline">Nothing here yet. Tasks from your workspaces will appear here.</div>{% endfor %}
+</div>
+<div class="modal-backdrop" id="workspaceModal"><div class="modal"><button class="modal-close" onclick="closeModal('workspaceModal')">×</button><div class="eyebrow">GET STARTED</div><h2>Create a workspace</h2><form method="post" action="{{ url_for('create_workspace') }}" class="stack-form"><label>Workspace name<input name="name" required placeholder="e.g. Product team"></label><label>Description<input name="description" placeholder="What is this space for?"></label><button class="primary full">Create workspace</button></form></div></div>
+{% endblock %}

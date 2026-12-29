@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Inbox · Mosaic{% endblock %}
+{% block crumb %}Inbox{% endblock %}
+{% block content %}
+<div class="welcome-row"><div><div class="eyebrow">UPDATES</div><h1>Your inbox</h1><p class="muted">Invitations, assignments and task updates.</p></div></div>
+<div class="panel">{% for item in items %}<a class="notification-row" href="{{ item.link }}"><span class="notification-dot"></span><span><strong>{{ item.message }}</strong><small>{{ item.created_at.strftime('%d %b %Y, %H:%M') }}</small></span><span class="row-arrow">→</span></a>{% else %}<div class="empty-inline">You're all caught up.</div>{% endfor %}</div>
+{% endblock %}
